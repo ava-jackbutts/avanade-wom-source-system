@@ -1,0 +1,4 @@
+AntdUI WinForm Library
+Copyright (C) Tom <17379620>. All Rights Reserved.
+Licensed under the Apache License, Version 2.0.
+https://github.com/AntdUI/AntdUI

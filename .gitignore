@@ -1,0 +1,22 @@
+# Build output and restored dependencies
+/bin/
+/obj/
+/packages/
+
+# Local IDE settings
+.vs/
+*.user
+*.suo
+
+# Local environment settings
+.env
+.env.*
+
+# Application data, if saved inside the repository
+Connection.json
+Items-*.json
+Drafts/
+Outbox/
+InboundOutbox/
+DostSubmissionAttempts/
+InboundDostSubmissionAttempts/
