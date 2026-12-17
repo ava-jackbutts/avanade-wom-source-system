@@ -14,38 +14,29 @@ separately confirmed test submission to D365.
 > verified, and use a suitable test environment and fictional data. This is not
 > a production-ready, multi-user integration.
 
-## Requirements
+![Example of outbound shipment order](docs/images/example.png)
 
-- Windows with .NET Framework 4.8.
-- A D365 warehouse management only environment, an accessible legal entity, and
-  source system `EXT` configured in that company.
-- An Entra application registration and service user with appropriate D365
-  permissions. Read access to at least one warehouse location in the selected
-  company is required to verify the connection. Test submission also requires
-  write access to the relevant message entities and their Complete action.
-- To build from source: the .NET Framework C# compiler included with Windows,
-  and NuGet CLI to restore the pinned AntdUI dependency.
+## Download and run
 
-## Build and start
+1. Open the [latest release](https://github.com/ava-jackbutts/avanade-wom-source-system/releases/latest)
+   and download the application ZIP from **Assets**. Do not select the
+   automatically generated source-code ZIP.
+2. Extract the entire ZIP to a folder, keeping the included files together.
+3. Run `AvaWarehouseSource.exe`, then follow the connection steps below.
 
-This repository contains source code, not a prebuilt application. From a
-Windows command prompt in the project directory:
-
-```bat
-nuget restore packages.config -PackagesDirectory packages -NonInteractive
-build.cmd
-```
-
-Run `bin\AvaWarehouseSource.exe`. The build creates `bin` and copies the
-required AntdUI DLL, application configuration, and third-party license and
-notice files there. Keep those files alongside the executable if moving it.
-After building, NuGet is not needed to run it.
-
-On the main menu, select **Edit D365 connection** and configure the connection.
-When the status shows **Connected**, select **Outbound shipment orders** or
-**Inbound shipment orders**. Closing an order window returns to the main menu.
+The application requires Windows and the .NET Framework 4.8 runtime. You do
+not need a compiler, .NET SDK, or NuGet to run the release.
 
 ## Connect to D365
+
+For an illustrated walkthrough, see the [connection setup guide](CONNECTION_SETUP.md).
+
+You need a D365 warehouse management only environment, an accessible company,
+and an Entra application registration mapped to an appropriately authorized
+D365 user. Connection verification requires read access to at least one
+warehouse location in the selected company. Order submission requires
+additional write permissions. Source system `EXT` must be configured in that
+company for order workflows.
 
 1. Select **Edit D365 connection** on the main menu or beside the status in an
    order window.
@@ -54,6 +45,8 @@ When the status shows **Connected**, select **Outbound shipment orders** or
    A tenant ID GUID is also supported.
 3. Select **Test connection** to check the entered values without saving them,
    then select **Save connection**.
+4. When the main menu shows **Connected**, select an inbound or outbound
+   workflow. Closing the order window returns to the menu.
 
 Use only a trusted environment URL: the application requests an access token
 for it and sends the token to that environment. The test requests a token from
@@ -207,11 +200,28 @@ Reference: [Warehouse-only data exchange](https://learn.microsoft.com/en-us/dyna
 
 ## Developer notes
 
+### Build from source
+
+To build instead of downloading a release, use a Windows command prompt in the
+project directory:
+
+```bat
+nuget restore packages.config -PackagesDirectory packages -NonInteractive
+build.cmd
+```
+
+The build requires the .NET Framework C# compiler included with Windows and
+NuGet CLI to restore dependencies. It creates `bin\AvaWarehouseSource.exe`
+and copies the required DLL, configuration, and third-party license files to
+`bin`. Keep those files together when running or distributing the application.
+
 [`build.cmd`](build.cmd) uses the .NET Framework C# compiler with warnings as
 errors. AntdUI 2.4.24 is pinned in [`packages.config`](packages.config); its
 license and notice are in [`licenses`](licenses). Source is grouped under
 `Orders`, `Storage`, `Items`, `D365`, `UI`, `ConnectionTest`, and `Tests`.
 Add new source directories to the build script.
+
+### Run offline self-tests
 
 Run the application self-test from PowerShell after building:
 
