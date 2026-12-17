@@ -14,11 +14,11 @@ if not exist "%ANTDUI%" (
 )
 if not exist "bin" mkdir "bin"
 if not exist "bin" exit /b 1
-"%CSC%" /nologo /target:winexe /platform:anycpu /optimize+ /warn:4 /warnaserror+ /out:"bin\AvaWarehouseConnectionTest.exe" /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll /reference:System.Web.Extensions.dll ConnectionTest\*.cs
+"%CSC%" /nologo /target:winexe /platform:anycpu /optimize+ /warn:4 /warnaserror+ /win32icon:"assets\WarehouseSource.ico" /out:"bin\AvaWarehouseConnectionTest.exe" /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll /reference:System.Web.Extensions.dll ConnectionTest\*.cs
 if errorlevel 1 exit /b 1
 copy /y "AvaWarehouseConnectionTest.exe.config" "bin\AvaWarehouseConnectionTest.exe.config" >nul
 if errorlevel 1 exit /b 1
-"%CSC%" /nologo /target:winexe /main:Ava.WarehouseSource.Program /platform:anycpu /optimize+ /warn:4 /warnaserror+ /out:"bin\AvaWarehouseSource.exe" /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll /reference:System.Web.Extensions.dll /reference:"%ANTDUI%" *.cs ConnectionTest\*.cs Orders\*.cs Storage\*.cs Items\*.cs D365\*.cs UI\*.cs Tests\*.cs
+"%CSC%" /nologo /target:winexe /main:Ava.WarehouseSource.Program /platform:anycpu /optimize+ /warn:4 /warnaserror+ /win32icon:"assets\WarehouseSource.ico" /out:"bin\AvaWarehouseSource.exe" /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll /reference:System.Web.Extensions.dll /reference:"%ANTDUI%" *.cs ConnectionTest\*.cs Orders\*.cs Storage\*.cs Items\*.cs D365\*.cs UI\*.cs Tests\*.cs
 if errorlevel 1 exit /b 1
 copy /y "%ANTDUI%" "bin\AntdUI.dll" >nul
 if errorlevel 1 exit /b 1

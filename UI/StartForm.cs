@@ -31,6 +31,7 @@ namespace Ava.WarehouseSource
             createOrderForm = createForm;
             connectionProbe = probe;
             editConnection = edit;
+            WarehouseIcon.Apply(this);
             Text = "AVA Warehouse Source";
             ClientSize = new Size(520, 345);
             MinimumSize = new Size(520, 380);

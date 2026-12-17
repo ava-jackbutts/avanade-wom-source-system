@@ -24,6 +24,7 @@ namespace Ava.WarehouseSource
         internal D365SubmissionForm(OrderDraft draft)
         {
             order = draft;
+            WarehouseIcon.Apply(this);
             Text = "Review " + order.Company + " " + order.Direction.ToLowerInvariant() + " test submission";
             Size = new Size(800, 700);
             MinimumSize = new Size(700, 550);

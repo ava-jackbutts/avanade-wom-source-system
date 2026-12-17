@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -434,6 +435,23 @@ namespace Ava.WarehouseSource
                         form.Close();
                     }
                 });
+                Test(report, ref failed, "Application windows use the embedded icon", delegate
+                {
+                    using (var expected = Icon.ExtractAssociatedIcon(Application.ExecutablePath))
+                    using (var menu = new StartForm())
+                    using (var order = new MainForm(Path.Combine(root, "icon-ui"), delegate { return Probe.Success; }))
+                    using (var editor = new ConnectionSettingsForm(root, delegate { return true; }))
+                    using (var refresh = new ItemSyncForm(root))
+                    using (var submission = new D365SubmissionForm(ValidOrder()))
+                    using (var helper = new ConnectionForm())
+                    {
+                        Assert(expected != null &&
+                            IconsMatch(expected, menu.Icon) && IconsMatch(expected, order.Icon) &&
+                            IconsMatch(expected, editor.Icon) && IconsMatch(expected, refresh.Icon) &&
+                            IconsMatch(expected, submission.Icon) && IconsMatch(expected, helper.Icon),
+                            "An application window does not use the executable icon.");
+                    }
+                });
                 Test(report, ref failed, "Start menu opens each workflow and returns after closing", delegate
                 {
                     string selected = null;
@@ -818,6 +836,19 @@ namespace Ava.WarehouseSource
             report.AppendLine(failed == 0 ? "PASS: All tests passed." : "FAIL: " + failed + " test(s) failed.");
             if (reportPath != null) File.WriteAllText(reportPath, report.ToString());
             return failed == 0 ? 0 : 1;
+        }
+
+        private static bool IconsMatch(Icon expected, Icon actual)
+        {
+            using (Bitmap left = expected.ToBitmap())
+            using (Bitmap right = actual.ToBitmap())
+            {
+                if (left.Size != right.Size) return false;
+                for (int y = 0; y < left.Height; y++)
+                    for (int x = 0; x < left.Width; x++)
+                        if (left.GetPixel(x, y).ToArgb() != right.GetPixel(x, y).ToArgb()) return false;
+                return true;
+            }
         }
 
         private static void RejectPayload(OrderDraft order)

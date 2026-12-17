@@ -24,6 +24,7 @@ namespace Ava.WarehouseSource.ConnectionTest
 
         internal ConnectionForm()
         {
+            WarehouseIcon.Apply(this);
             Text = ConnectionSettings.Current.Company + " read-only connection test";
             ClientSize = new Size(620, 370);
             MinimumSize = new Size(620, 410);

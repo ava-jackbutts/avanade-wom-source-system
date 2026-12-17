@@ -16,6 +16,8 @@ separately confirmed test submission to D365.
 
 ![Example of outbound shipment order](docs/images/example.png)
 
+*Example shown with fictional settings and a simulated connection status.*
+
 ## Download and run
 
 1. Open the [latest release](https://github.com/ava-jackbutts/avanade-wom-source-system/releases/latest)
@@ -214,6 +216,8 @@ The build requires the .NET Framework C# compiler included with Windows and
 NuGet CLI to restore dependencies. It creates `bin\AvaWarehouseSource.exe`
 and copies the required DLL, configuration, and third-party license files to
 `bin`. Keep those files together when running or distributing the application.
+The application icon is embedded from `assets\WarehouseSource.ico` during the
+build.
 
 [`build.cmd`](build.cmd) uses the .NET Framework C# compiler with warnings as
 errors. AntdUI 2.4.24 is pinned in [`packages.config`](packages.config); its

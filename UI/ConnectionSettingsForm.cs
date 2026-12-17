@@ -35,6 +35,7 @@ namespace Ava.WarehouseSource
             catalogRoot = root;
             confirmChange = confirm;
             connectionTest = probe;
+            WarehouseIcon.Apply(this);
             Text = "Edit D365 connection";
             ClientSize = new Size(760, 460);
             MinimumSize = new Size(700, 480);

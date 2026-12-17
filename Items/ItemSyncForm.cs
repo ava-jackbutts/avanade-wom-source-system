@@ -23,6 +23,7 @@ namespace Ava.WarehouseSource
         internal ItemSyncForm(string rootDirectory)
         {
             root = rootDirectory;
+            WarehouseIcon.Apply(this);
             Text = "Refresh " + OrderRules.Company + " items";
             ClientSize = new Size(620, 250);
             StartPosition = FormStartPosition.CenterParent;

@@ -65,6 +65,7 @@ namespace Ava.WarehouseSource
             connectionProbe = probe;
             catalogRoot = itemCatalogRoot;
             catalog = ItemCatalogStore.LoadOrCreate(catalogRoot);
+            WarehouseIcon.Apply(this);
             Text = "AVA Warehouse Source | " + direction + " | Local prototype";
             Size = new Size(1180, 820);
             MinimumSize = new Size(920, 660);
